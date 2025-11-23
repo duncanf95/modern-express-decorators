@@ -1,0 +1,15 @@
+{
+  "exclude": ["build", "node_modules"],
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "module": "CommonJS",
+    "target": "ESNext",
+    "moduleDetection": "force",
+    "outDir": "build",
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "declaration": true,
+  },
+  "include": ["src", "build"]
+}
