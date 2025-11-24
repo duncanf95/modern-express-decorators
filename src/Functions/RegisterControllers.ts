@@ -1,5 +1,6 @@
 import {Express} from "express";
 import {Route} from "../Types/Route";
+import {FunctionType} from "../Types/Util";
 
 
 export function RegisterControllers(controllerTypess: any[], application: Express) {
@@ -8,12 +9,19 @@ export function RegisterControllers(controllerTypess: any[], application: Expres
         const baseRoute = controllerType[Symbol.metadata].baseRoute
         const routes: Route[] = controllerType[Symbol.metadata].routes
 
-        console.log(routes)
-        console.log(controller.someVal)
-
         for (const route of routes) {
-            application[route.method](baseRoute + route.path, (req, res) => {
-                controller[route.handler](req, res)
+            if(route.functionType === FunctionType.SYNC) {
+                console.log(`${route.path} is syncronous`)
+                application[route.method](baseRoute + route.path, (req, res) => {
+                    controller[route.function](req, res)
+                })
+                continue
+            }
+
+            console.log(`${route.path} is asyncronous`)
+
+            application[route.method](baseRoute + route.path, async (req, res) => {
+                await controller[route.function](req, res)
             })
         }
     }

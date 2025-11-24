@@ -1,31 +1,37 @@
 import {Context} from "node:vm";
 import {Route} from "../Types/Route";
 import {Method} from "../Types/Methods";
+import {FunctionType} from "../Types/Util";
 
 export function Get(path: string) {
-    console.log('defining get route')
-    return (target: Function, context: Context) => {
-        let route: Route = {
-            path: path,
-            method: Method.GET,
-            handler: context.name,
-        }
-
-        if (!context.metadata['routes']) {
-            context.metadata['routes'] = []
-        }
-
-        context.metadata['routes'].push(route)
-    }
+    return createPath(path, Method.GET)
 }
 
 export function Post(path: string) {
-    console.log('defining post route')
+    return createPath(path, Method.POST)
+}
+
+export function Put(path: string) {
+    return createPath(path, Method.PUT)
+}
+
+export function Delete(path: string) {
+    return createPath(path, Method.DELETE)
+}
+
+function createPath(path: string, method: Method) {
     return (target: Function, context: Context) => {
+        let functionType = FunctionType.SYNC
+
+        if (target.constructor.name === 'AsyncFunction') {
+            functionType = FunctionType.ASYNC
+        }
+
         let route: Route = {
             path: path,
-            method: Method.POST,
-            handler: context.name,
+            method: method,
+            function: context.name,
+            functionType
         }
 
         if (!context.metadata['routes']) {

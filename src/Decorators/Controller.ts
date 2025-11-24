@@ -6,6 +6,5 @@ export function Controller(baseRoute: string) {
     return (_:any, context: Context) => {
         console.log('defining controller metadata')
         context.metadata['baseRoute'] = baseRoute
-        console.log(context.metadata)
     }
 }
